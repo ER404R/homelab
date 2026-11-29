@@ -32,7 +32,7 @@ spec:
               drop: ["ALL"]
       containers:
         - name: jellyfin
-          image: jellyfin/jellyfin:10.11.11 # {"$imagepolicy": "flux-system:jellyfin"}
+          image: jellyfin/jellyfin:12.4 # {"$imagepolicy": "flux-system:jellyfin"}
           imagePullPolicy: IfNotPresent
           securityContext:
             privileged: true
