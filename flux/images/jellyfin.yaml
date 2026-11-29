@@ -15,6 +15,9 @@ metadata:
 spec:
   imageRepositoryRef:
     name: jellyfin
+  filterTags:
+    pattern: '^(?P<release>12\.[0-9]+)$'
+    extract: '${release}.0'
   policy:
     semver:
-      range: '>=10.11.0 <11.0.0'
+      range: '>=12.0.0 <13.0.0'
