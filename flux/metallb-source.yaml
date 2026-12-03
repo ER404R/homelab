@@ -1,0 +1,17 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: metallb-native
+  namespace: flux-system
+spec:
+  interval: 1h0m0s
+  url: https://github.com/metallb/metallb.git
+  ref:
+    semver: ">=0.15.3 <1.0.0"
+  ignore: |
+    /*
+    !/config/
+    /config/*
+    !/config/manifests/
+    /config/manifests/*
+    !/config/manifests/metallb-native.yaml
