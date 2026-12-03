@@ -5,6 +5,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m0s
+  # On a fresh cluster, retry while the Helm releases establish their CRDs.
+  retryInterval: 30s
   path: ./infra
   prune: true
   sourceRef:
@@ -12,3 +14,4 @@ spec:
     name: flux-system
   dependsOn:
     - name: metallb
+    - name: gateway-api

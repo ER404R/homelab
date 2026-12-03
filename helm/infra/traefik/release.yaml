@@ -15,7 +15,7 @@ spec:
         kind: HelmRepository
         name: traefik
   upgrade:
-    # Keep the newer Gateway API CRDs already installed in the cluster.
+    # Keep the Gateway API CRDs managed by the gateway-api Kustomization.
     crds: Skip
   valuesFrom:
     - kind: ConfigMap
