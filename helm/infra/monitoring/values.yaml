@@ -1,0 +1,31 @@
+# These control-plane endpoints are unavailable to Prometheus on this Talos cluster.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeProxy: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    retentionSize: 2GB
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+
+grafana:
+  grafana.ini:
+    server:
+      root_url: http://grafana.homelab/
