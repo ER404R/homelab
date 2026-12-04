@@ -5,7 +5,7 @@ metadata:
   namespace: traefik
 subsets:
   - addresses:
-    - ip: 192.168.176.150
+    - ip: 10.10.69.150
     ports:
       - port: 10002
 
@@ -18,6 +18,6 @@ metadata:
   namespace: traefik
 subsets:
   - addresses:
-    - ip: 192.168.176.150
+    - ip: 10.10.69.150
     ports:
       - port: 10000

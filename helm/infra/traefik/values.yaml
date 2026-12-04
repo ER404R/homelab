@@ -51,4 +51,4 @@ service:
         # TODO: read up on this, maybe revert this and use Forwarded-For or the likes
         externalTrafficPolicy: Local
     annotations:
-        metallb.io/loadBalancerIPs: 192.168.176.231
+        metallb.io/loadBalancerIPs: 10.10.69.231

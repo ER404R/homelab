@@ -3,10 +3,8 @@ kind: Service
 metadata:
   name: sabnzbd
   namespace: jellyfin
-  annotations:
-    metallb.io/loadBalancerIPs: 192.168.176.224
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: sabnzbd
   ports:
