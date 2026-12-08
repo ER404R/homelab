@@ -1,0 +1,14 @@
+defaultSettings:
+  v1DataEngine: true
+  v2DataEngine: false
+  # Use the per-worker disk configuration and reservation set in Talos.
+  createDefaultDiskLabeledNodes: true
+  defaultDataPath: /var/mnt/longhorn
+  storageOverProvisioningPercentage: 100
+  replicaSoftAntiAffinity: false
+  allowVolumeCreationWithDegradedAvailability: false
+
+persistence:
+  defaultClass: false
+  defaultClassReplicaCount: 2
+  reclaimPolicy: Retain
