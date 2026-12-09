@@ -20,12 +20,37 @@ prometheus:
   prometheusSpec:
     retention: 7d
     retentionSize: 2GB
+    # Persist TSDB on Longhorn instead of the chart's emptyDir default.
+    # Fresh start: previous metrics history was on emptyDir and is lost on upgrade.
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: longhorn
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi
     resources:
       requests:
         cpu: 250m
         memory: 512Mi
 
 grafana:
+  # Scale down the old replica before scaling up its replacement.
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: longhorn
+    accessModes:
+      # Only one Grafana pod can mount the SQLite database at a time.
+      - ReadWriteOncePod
+    size: 2Gi
   grafana.ini:
     server:
       root_url: http://grafana.homelab/
