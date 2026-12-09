@@ -1,0 +1,126 @@
+{
+  "title": "Longhorn",
+  "uid": "homelab-longhorn",
+  "tags": ["longhorn", "storage"],
+  "schemaVersion": 39,
+  "time": {"from": "now-6h", "to": "now"},
+  "refresh": "1m",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Reachable managers",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 5},
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "expr": "sum(up{namespace=\"longhorn-system\",service=\"longhorn-backend\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "orange", "value": 1},
+              {"color": "green", "value": 2}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Degraded or faulted volumes",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 5},
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "expr": "count(max by (volume) (longhorn_volume_robustness{state=~\"degraded|faulted\"}) == 1) or (0 * (sum(up{namespace=\"longhorn-system\",service=\"longhorn-backend\"}) > 0))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 1}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Schedulable disks",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 5},
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "expr": "sum(max by (node, disk) (longhorn_disk_status{condition=\"schedulable\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "orange", "value": 1},
+              {"color": "green", "value": 2}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Worker disk use",
+      "description": "Filesystem use on disks registered with Longhorn, including other files on each worker's system disk.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 5, "w": 12, "h": 9},
+      "fieldConfig": {"defaults": {"unit": "percentunit", "min": 0, "max": 1}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (node, disk) (longhorn_disk_usage_bytes) / max by (node, disk) (longhorn_disk_capacity_bytes)",
+          "legendFormat": "{{node}} / {{disk}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Volume throughput",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 12, "y": 5, "w": 12, "h": 9},
+      "fieldConfig": {"defaults": {"unit": "Bps", "min": 0}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (pvc_namespace, pvc, volume) (longhorn_volume_read_throughput)",
+          "legendFormat": "{{pvc_namespace}}/{{pvc}} read"
+        },
+        {
+          "refId": "B",
+          "expr": "max by (pvc_namespace, pvc, volume) (longhorn_volume_write_throughput)",
+          "legendFormat": "{{pvc_namespace}}/{{pvc}} write"
+        }
+      ]
+    }
+  ]
+}

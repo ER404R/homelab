@@ -4,6 +4,7 @@ namespace: longhorn-system
 resources:
   - repository.yaml
   - release.yaml
+  - prometheus-network-policy.yaml
 configMapGenerator:
   - name: longhorn-values
     files:

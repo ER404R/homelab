@@ -12,3 +12,12 @@ persistence:
   defaultClass: false
   defaultClassReplicaCount: 2
   reclaimPolicy: Retain
+
+longhornUI:
+  replicas: 0
+
+metrics:
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: monitoring

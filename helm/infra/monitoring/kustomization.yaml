@@ -8,6 +8,12 @@ configMapGenerator:
   - name: monitoring-values
     files:
       - values.yaml
+  - name: longhorn-dashboard
+    files:
+      - longhorn-dashboard.json
+    options:
+      labels:
+        grafana_dashboard: "1"
 generatorOptions:
   disableNameSuffixHash: true
   labels:
