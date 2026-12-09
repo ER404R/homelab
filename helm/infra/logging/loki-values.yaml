@@ -1,0 +1,80 @@
+deploymentMode: Monolithic
+
+loki:
+  # One tenant on the cluster network, with access restricted by NetworkPolicy.
+  auth_enabled: false
+  commonConfig:
+    replication_factor: 1
+    instance_addr: 127.0.0.1
+    compactor_grpc_address: 127.0.0.1:9095
+    ring:
+      kvstore:
+        store: inmemory
+  # A single process has no peers to discover.
+  memberlistConfig:
+    join_members: []
+  server:
+    grpc_listen_address: 127.0.0.1
+  schemaConfig:
+    configs:
+      - from: "2024-04-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
+  storage:
+    type: filesystem
+  ingester:
+    wal:
+      dir: /var/loki/wal
+  limits_config:
+    retention_period: 72h
+  compactor:
+    working_directory: /var/loki/compactor
+    retention_enabled: true
+    delete_request_store: filesystem
+  analytics:
+    reporting_enabled: false
+
+singleBinary:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+  persistence:
+    storageClass: longhorn
+    size: 25Gi
+    enableStatefulSetAutoDeletePVC: true
+    whenScaled: Retain
+    whenDeleted: Retain
+
+read:
+  replicas: 0
+write:
+  replicas: 0
+backend:
+  replicas: 0
+
+gateway:
+  enabled: false
+lokiCanary:
+  enabled: false
+test:
+  enabled: false
+chunksCache:
+  enabled: false
+resultsCache:
+  enabled: false
+memcached:
+  serviceAccount:
+    create: false
+sidecar:
+  rules:
+    enabled: false
+serviceAccount:
+  automountServiceAccountToken: false
+rbac:
+  namespaced: true
