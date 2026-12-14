@@ -6,6 +6,26 @@ service:
     annotations:
         metallb.io/loadBalancerIPs: 10.10.69.230
 
+replicaCount: 2
+
+# maxSurge 0 / maxUnavailable 1: with exactly two eligible nodes and the
+# required anti-affinity below, a surge pod could never schedule and the
+# rollout would stall.
+rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 0
+
+# Placement only (no co-location); node eligibility unchanged. Selector
+# matches the chart's stable pod labels, identical across ReplicaSets.
+affinity:
+    podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                    app.kubernetes.io/name: coredns
+                    app.kubernetes.io/instance: coredns
+              topologyKey: kubernetes.io/hostname
+
 servers:
     - zones:
         - zone: homelab
