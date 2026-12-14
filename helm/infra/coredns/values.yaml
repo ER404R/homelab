@@ -26,6 +26,10 @@ servers:
           configBlock: |-
             match ^(.+)\.homelab\.$
             rcode NOERROR
+        - name: template IN HTTPS
+          configBlock: |-
+            match ^(.+)\.homelab\.$
+            rcode NOERROR
         - name: cache
           parameters: 60
         - name: reload
