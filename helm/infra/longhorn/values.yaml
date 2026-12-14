@@ -8,6 +8,10 @@ defaultSettings:
   replicaSoftAntiAffinity: false
   allowVolumeCreationWithDegradedAvailability: false
 
+csi:
+    # The Kubernetes snapshot API is absent. Quote zero so Helm renders the setting.
+    snapshotterReplicaCount: "0"
+
 persistence:
   defaultClass: false
   defaultClassReplicaCount: 2
