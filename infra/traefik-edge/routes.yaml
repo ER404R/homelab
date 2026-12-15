@@ -1,0 +1,14 @@
+tcp:
+  routers:
+    headscale:
+      entryPoints:
+        - websecure
+      rule: "HostSNI(`head.lolcathost.online`)"
+      service: headscale
+      tls:
+        passthrough: true
+  services:
+    headscale:
+      loadBalancer:
+        servers:
+          - address: traefik-edge-upstream.traefik.svc.cluster.local:443

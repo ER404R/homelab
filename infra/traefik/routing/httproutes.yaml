@@ -47,6 +47,10 @@ spec:
       namespace: traefik
       sectionName: websecure-head
       kind: Gateway
+    - name: traefik
+      namespace: traefik
+      sectionName: edge-head
+      kind: Gateway
 
   hostnames:
     - head.lolcathost.online

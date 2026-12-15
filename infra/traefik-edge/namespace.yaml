@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: traefik-edge
+  labels:
+    # Host networking lets the edge listen on both of the VPS's public addresses.
+    pod-security.kubernetes.io/enforce: privileged

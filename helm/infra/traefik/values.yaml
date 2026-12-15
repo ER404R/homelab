@@ -35,16 +35,32 @@ gateway:
             mode: Terminate
             certificateRefs:
                 - name: head.lolcathost.online-tls
+        edge-head:
+            hostname: head.lolcathost.online
+            port: 8443
+            protocol: HTTPS
+            namespacePolicy:
+                from: Same
+            mode: Terminate
+            certificateRefs:
+                - name: head.lolcathost.online-tls
 
 
 gatewayClass:
     enabled: true
     name: traefik
 ports:
+    # Keep routers without an explicit entrypoint on the existing listeners.
     web:
         port: 80
+        asDefault: true
     websecure:
         port: 443
+        asDefault: true
+    edge-head:
+        port: 8443
+        expose:
+            default: false
 service:
     type: LoadBalancer
     spec:
