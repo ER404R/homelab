@@ -36,6 +36,17 @@ prometheus:
         cpu: 250m
         memory: 512Mi
 
+# Values arrays replace chart defaults, so the node-exporter subchart's
+# default toleration for all NoSchedule taints must be repeated here.
+prometheus-node-exporter:
+  tolerations:
+    - operator: Exists
+      effect: NoSchedule
+    - key: dedicated
+      operator: Equal
+      value: hetzner
+      effect: NoExecute
+
 grafana:
   # Scale down the old replica before scaling up its replacement.
   deploymentStrategy:
